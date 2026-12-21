@@ -13,7 +13,7 @@
 # It cost nothing measurable: CI already runs 1.26.1, this image is golang:1.26-alpine, and nothing
 # in this project builds with 1.25. Raise it again only for a reason like that one — a dependency
 # that cannot be fixed otherwise — and never as a side effect of bumping the line below.
-FROM golang:1.26-alpine AS builder
+FROM golang:1.27-alpine AS builder
 
 # ให้ Go ดาวน์โหลด toolchain ที่ถูก version อัตโนมัติ
 ENV GOTOOLCHAIN=auto
@@ -32,7 +32,7 @@ RUN CGO_ENABLED=0 GOOS=linux go build -o server .
 # given container is running — and when a CVE lands, "which Alpine is in production?" has no answer.
 # Trivy flags it as DS-0001. 3.24 is what `latest` resolved to here and reports zero HIGH/CRITICAL.
 # Bump this deliberately when Alpine 3.24 goes end-of-life; that is a decision, not a side effect.
-FROM alpine:3.24
+FROM alpine:3.25
 
 RUN apk --no-cache add ca-certificates tzdata
 
